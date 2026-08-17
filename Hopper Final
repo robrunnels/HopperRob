@@ -1,0 +1,504 @@
+<!-- ============================================
+  THE HOPPER: Squarespace embed. GENERATED FILE.
+  Paste this entire block into a Code Block.
+  To change anything: edit hopper.html, run
+  make-embed.py, paste this file again.
+  ============================================ -->
+<div id="rc-hopper" class="rc-hopper" data-version="1.0">
+  <div class="rc-head">
+    <h1 class="rc-title"></h1>
+    <p class="rc-sub"></p>
+  </div>
+  <div class="rc-stage"></div>
+  <div class="rc-foot">
+    <div class="rc-counter" aria-live="polite"></div>
+    <details class="rc-drawer">
+      <summary>your collection</summary>
+      <ul class="rc-drawer-list"></ul>
+    </details>
+    <div class="rc-badges"></div>
+  </div>
+</div>
+
+<style>
+/* ===== hopper styles. every selector scoped under .rc-hopper ===== */
+.rc-hopper{--rc-paper:#f4f1ee;--rc-ink:#2e2a28;--rc-ink-soft:#5a5650;--rc-line:#c9c5c1;
+  --rc-yellow:#f5e642;--rc-lav:#b9a6e8;--rc-red:#cf5148;--rc-green:#7fb069;--rc-blue:#5b8bd9;
+  --rc-orange:#f2933f;--rc-white:#fcfcfb;
+  font-family:'Poppins',-apple-system,sans-serif;color:var(--rc-ink);
+  max-width:380px;margin:0 auto;text-align:center;position:relative}
+.rc-hopper *{box-sizing:border-box}
+.rc-head{margin-bottom:6px}
+.rc-title{font-size:1.7rem;font-weight:600;letter-spacing:-.02em;margin:0;text-transform:lowercase}
+.rc-sub{font-size:.9rem;color:var(--rc-ink-soft);margin:.35rem 0 0;font-weight:400}
+.rc-greet{font-size:.95rem;margin:.4rem 0 0;color:var(--rc-ink)}
+.rc-greet b{font-weight:600}
+
+/* stage + machine */
+.rc-stage{position:relative;margin:10px auto 0;width:100%;max-width:340px;min-height:300px}
+.rc-machine{width:100%;height:auto;display:block;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.rc-crank-btn{display:inline-block;margin-top:10px;border:0;cursor:pointer;
+  font-family:inherit;font-weight:600;font-size:.95rem;letter-spacing:.01em;
+  background:var(--rc-ink);color:var(--rc-paper);padding:.7rem 1.6rem;border-radius:999px;
+  transition:transform .15s ease,background .2s}
+.rc-crank-btn:hover{transform:translateY(-1px);background:#3a3533}
+.rc-crank-btn:disabled{opacity:.55;cursor:default;transform:none}
+
+/* crank + ball animations */
+.rc-hopper svg .gb-crank{transform-box:fill-box;transform-origin:center}
+.rc-cranking .gb-crank{animation:rcCrank .9s cubic-bezier(.45,.05,.35,1)}
+@keyframes rcCrank{to{transform:rotate(360deg)}}
+.rc-hopper svg .gb-heap circle{transform-box:fill-box;transform-origin:center}
+.rc-cranking .gb-heap circle{animation:rcJig .55s ease}
+.rc-cranking .gb-heap circle:nth-child(odd){animation-delay:.06s}
+.rc-cranking .gb-heap circle:nth-child(3n){animation-delay:.12s}
+@keyframes rcJig{30%{transform:translate(1.5px,-3px)}65%{transform:translate(-1.5px,1px)}}
+.rc-hopper svg .gb-drop{opacity:0;transform:translateY(0)}
+.rc-dropping .gb-drop{opacity:1;animation:rcDrop .8s cubic-bezier(.3,0,.6,1.4) forwards}
+@keyframes rcDrop{0%{transform:translateY(0)}70%{transform:translateY(72px)}84%{transform:translateY(64px)}100%{transform:translateY(72px)}}
+
+/* card skin */
+.rc-cardskin{perspective:900px;padding:44px 0 30px}
+.rc-cardface{width:240px;height:150px;margin:0 auto;border-radius:14px;cursor:pointer;
+  background:var(--rc-ink);color:var(--rc-paper);display:flex;align-items:center;justify-content:center;
+  font-size:2.4rem;font-weight:600;transition:transform .5s cubic-bezier(.5,0,.4,1);transform-style:preserve-3d;
+  box-shadow:0 10px 24px rgba(46,42,40,.18)}
+.rc-cardface span{color:var(--rc-yellow)}
+.rc-flipping .rc-cardface{transform:rotateY(90deg)}
+
+/* reveal overlay (engine-owned, shared by all skins) */
+.rc-reveal{position:absolute;inset:0;display:none;align-items:center;justify-content:center;
+  background:rgba(244,241,238,.96);border-radius:16px;padding:14px;z-index:5}
+.rc-reveal.rc-on{display:flex}
+.rc-card{background:var(--rc-white);border:1px solid var(--rc-line);border-radius:16px;
+  padding:1.4rem 1.2rem 1.2rem;width:100%;max-width:300px;box-shadow:0 14px 34px rgba(46,42,40,.14);
+  animation:rcPop .35s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes rcPop{from{transform:scale(.86);opacity:0}}
+.rc-tier{display:inline-flex;align-items:center;gap:.45rem;font-size:.72rem;font-weight:600;
+  letter-spacing:.08em;text-transform:uppercase;color:var(--rc-ink-soft);
+  border:1px solid var(--rc-line);border-radius:999px;padding:.28rem .8rem;margin-bottom:.8rem}
+.rc-tier i{width:.62rem;height:.62rem;border-radius:50%;display:inline-block}
+.rc-tier.rc-t-golden{background:var(--rc-yellow);border-color:var(--rc-yellow);color:var(--rc-ink)}
+.rc-text{font-size:1.02rem;line-height:1.5;margin:0 0 1rem;font-weight:500}
+.rc-actions{display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap}
+.rc-btn{font-family:inherit;font-weight:600;font-size:.85rem;border-radius:999px;cursor:pointer;
+  padding:.6rem 1.25rem;border:1px solid var(--rc-ink);background:var(--rc-ink);color:var(--rc-paper);
+  text-decoration:none;display:inline-block;transition:transform .15s}
+.rc-btn:hover{transform:translateY(-1px)}
+.rc-btn.rc-ghost{background:transparent;color:var(--rc-ink)}
+.rc-btn.rc-gold{background:var(--rc-yellow);border-color:var(--rc-yellow);color:var(--rc-ink)}
+
+/* quick mode countdown */
+.rc-ring{width:44px;height:44px;margin:0 auto .5rem;display:block}
+.rc-ring circle{fill:none;stroke-width:4}
+.rc-ring .rc-ring-bg{stroke:var(--rc-line)}
+.rc-ring .rc-ring-fg{stroke:var(--rc-ink);stroke-linecap:round;
+  transform:rotate(-90deg);transform-origin:center}
+.rc-skip{font-size:.8rem;color:var(--rc-ink-soft);text-decoration:underline;display:inline-block;margin-top:.6rem}
+
+/* footer, counter, drawer */
+.rc-foot{margin-top:14px}
+.rc-counter{font-size:.85rem;font-weight:500;color:var(--rc-ink-soft)}
+.rc-counter b{color:var(--rc-ink);font-weight:600}
+.rc-drawer{margin-top:.5rem;font-size:.85rem;color:var(--rc-ink-soft)}
+.rc-drawer summary{cursor:pointer;font-weight:500;list-style:none}
+.rc-drawer summary::after{content:" +";font-weight:600}
+.rc-drawer[open] summary::after{content:" \2212"}
+.rc-drawer-list{list-style:none;margin:.6rem 0 0;padding:0;text-align:left;max-height:220px;overflow:auto}
+.rc-drawer-list li{display:flex;gap:.55rem;align-items:baseline;padding:.4rem .2rem;
+  border-top:1px solid #e8e5e1;line-height:1.4}
+.rc-drawer-list i{width:.55rem;height:.55rem;border-radius:50%;flex:none;position:relative;top:.05rem}
+.rc-drawer-list a{color:inherit}
+.rc-badges{margin-top:.6rem;font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;color:#8a8682}
+
+/* confetti for the full-collection moment */
+.rc-confetti{position:absolute;top:-8px;width:9px;height:14px;z-index:6;pointer-events:none;
+  animation:rcFall 1.6s ease-in forwards}
+@keyframes rcFall{to{transform:translateY(420px) rotate(540deg);opacity:0}}
+
+@media (max-width:360px){.rc-title{font-size:1.45rem}.rc-card{max-width:96%}}
+</style>
+
+<script>
+(function(){
+"use strict";
+
+/* ============================================================
+   1. CONFIG. Edit defaults here; URL params override at runtime.
+   ============================================================ */
+var CONFIG = {
+  backend: "https://script.google.com/macros/s/AKfycbzlWRveDI_QU7bur_2lfA-1apZOQQgOD9VvfaIR3ftFzdRiwDerKAwtA3p_hKuXibmENg/exec",
+  banks: "facts,hooks",           /* comma list of sheet tab names */
+  skin: "gumball",                /* gumball | card (add your own in section 5) */
+  mode: "standalone",             /* standalone | quick */
+  dest: "",                       /* quick mode redirect */
+  seconds: 15,                    /* quick mode dwell */
+  title: "the hopper",            /* VOICE PASS: all guest-facing strings below */
+  sub: "turn the crank. everything inside is true.",
+  crankLabel: "turn the crank",
+  againLabel: "crank again",
+  linkLabel: "see it",
+  completeText: "that's the whole jar. you now know me better than most coworkers ever did.",
+  quickGreeting: "one quick thing while the door opens.",
+  emptyText: "the jar is empty. someone forgot to load the bank."
+};
+
+/* rarity odds: relative draw weight among the balls you haven't seen yet */
+var ODDS = { common: 100, uncommon: 45, rare: 15, golden: 5 };
+var TIER_COLOR = { common: "#7fb069", uncommon: "#c9c5c1", rare: "#b9a6e8", golden: "#f5e642" };
+var TIER_LABEL = { common: "common", uncommon: "uncommon", rare: "rare find", golden: "golden ticket" };
+
+/* ============================================================
+   2. DEMO BANK. Used when CONFIG.backend is empty, so the page
+   works before the sheet exists. Mirrors bank-master.csv.
+   VOICE PASS REQUIRED: every line below is placeholder voice.
+   ============================================================ */
+var DEMO_BANK = [
+  {id:"F01",bank:"facts",text:"i was a baseball guy before i was a brand guy. the swing left. the storytelling stayed.",category:"origin",link:"",link_label:"",rarity:"common"},
+  {id:"F02",bank:"facts",text:"there's a beatles ticker on my homepage because some obsessions deserve permanent real estate.",category:"music",link:"",link_label:"",rarity:"common"},
+  {id:"F03",bank:"facts",text:"i take photos. mostly of my family, occasionally of anything that stands still long enough.",category:"photo",link:"",link_label:"",rarity:"common"},
+  {id:"F04",bank:"facts",text:"74.1% creative recall. highest in sky media history. i bring it up exactly as often as you'd expect.",category:"work",link:"",link_label:"",rarity:"uncommon"},
+  {id:"F05",bank:"facts",text:"90.9% of viewers finished one of my ads. skipping was free. they stayed anyway.",category:"work",link:"",link_label:"",rarity:"uncommon"},
+  {id:"F06",bank:"facts",text:"i built this machine with an AI in an afternoon. the facts inside are all human.",category:"meta",link:"",link_label:"",rarity:"common"},
+  {id:"F07",bank:"facts",text:"i left a very good job in february 2026 to go find work worth being picky about. this site is the search party.",category:"real",link:"",link_label:"",rarity:"rare"},
+  {id:"F08",bank:"facts",text:"if i can't learn something new from a thing, i lose interest in the thing. it's a feature and a bug.",category:"real",link:"",link_label:"",rarity:"rare"},
+  {id:"H01",bank:"hooks",text:"i turned a magnolia table dinner into a choose-your-own-adventure. it's called spirit cookie.",category:"case",link:"https://www.robcrunnels.com/casestudies",link_label:"see the case studies",rarity:"rare"},
+  {id:"H02",bank:"hooks",text:"ROB-ot: an LLM literally no one asked for. ask it anything about me.",category:"project",link:"https://www.robcrunnels.com/rob-ot",link_label:"meet ROB-ot",rarity:"uncommon"},
+  {id:"H03",bank:"hooks",text:"i have a whole plan for taking baseball global. wickets are involved.",category:"case",link:"https://www.robcrunnels.com/libertybails",link_label:"see liberty bails",rarity:"uncommon"},
+  {id:"H04",bank:"hooks",text:"men's mental health month deserved more than a hashtag. so i pitched it a super bowl.",category:"case",link:"https://www.robcrunnels.com/sb2k26",link_label:"see SB2K26",rarity:"rare"},
+  {id:"H05",bank:"hooks",text:"golf, but as a game. four players, one card. it's called 4some.",category:"project",link:"https://www.robcrunnels.com/4some",link_label:"see 4some",rarity:"common"},
+  {id:"H06",bank:"hooks",text:"years of gas station storytelling, told as theater. forecourt dramas.",category:"work",link:"https://www.robcrunnels.com/select-work/forecourtdramas",link_label:"see the work",rarity:"common"},
+  {id:"H07",bank:"hooks",text:"deep thoughts about deep thoughts. jack handey walked so the rest of us could wander.",category:"writing",link:"https://www.robcrunnels.com/thoughts/deepdeepthoughts",link_label:"read it",rarity:"common"},
+  {id:"H08",bank:"hooks",text:"leo the late bloomer is a children's book about blooming late. no idea why it resonates.",category:"writing",link:"https://www.robcrunnels.com/thoughts/leothelatebloomer",link_label:"read it",rarity:"uncommon"},
+  {id:"H09",bank:"hooks",text:"there is a page on this site whose only job is to make you smile.",category:"site",link:"https://www.robcrunnels.com/smile",link_label:"go smile",rarity:"common"},
+  {id:"H10",bank:"hooks",text:"the paperwork, for people who need the paperwork.",category:"site",link:"https://www.robcrunnels.com/cvandsnapshot",link_label:"cv + snapshot",rarity:"common"}
+  /* golden ticket rows live in the sheet, not here. example:
+     {id:"G01",bank:"golden",text:"GOLDEN TICKET. take code 48291 to the front gate.",
+      link:"https://www.robcrunnels.com/frontgate",link_label:"use it",rarity:"golden"} */
+];
+
+/* ============================================================
+   3. UTILITIES
+   ============================================================ */
+var root = document.getElementById("rc-hopper");
+function q(sel){ return root.querySelector(sel); }
+function el(tag, cls, txt){ var n=document.createElement(tag); if(cls)n.className=cls; if(txt!=null)n.textContent=txt; return n; }
+function param(name){ try{ return new URLSearchParams(location.search).get(name); }catch(e){ return null; } }
+function store(key, val){ try{ if(val===undefined) return localStorage.getItem(key); localStorage.setItem(key,val); }catch(e){ return null; } }
+function unstore(key){ try{ localStorage.removeItem(key); }catch(e){} }
+
+/* ============================================================
+   4. ENGINE
+   ============================================================ */
+var Engine = {
+  bank: [], seen: {}, busy: false, demo: false, skin: null, cfg: null,
+
+  boot: function(){
+    var c = CONFIG;
+    var p = function(k){ return param(k); };
+    c.banks   = p("bank") || p("banks") || c.banks;
+    c.skin    = p("skin") || c.skin;
+    c.mode    = p("mode") || c.mode;
+    c.dest    = p("dest") || c.dest;
+    c.seconds = parseInt(p("t") || c.seconds, 10) || 15;
+    c.guest   = p("n") || "";
+    this.cfg = c;
+    this.storeKey = "rc_hopper_seen::" + c.banks;
+    if (p("fresh") === "1") unstore(this.storeKey);
+    try { this.seen = JSON.parse(store(this.storeKey) || "{}"); } catch(e){ this.seen = {}; }
+
+    q(".rc-title").textContent = c.title;
+    q(".rc-sub").textContent = c.sub;
+    if (c.guest && c.mode !== "quick") {
+      var g = el("p","rc-greet"); g.innerHTML = "";
+      g.appendChild(document.createTextNode("hi, "));
+      var b = el("b","",c.guest); g.appendChild(b);
+      g.appendChild(document.createTextNode("."));
+      q(".rc-head").appendChild(g);
+    }
+
+    this.skin = Skins[c.skin] || Skins.gumball;
+    var self = this;
+    this.load(function(){
+      self.skin.mount(q(".rc-stage"), self);
+      self.paintCounter();
+      self.paintDrawer();
+      if (self.demo) q(".rc-badges").textContent = "demo bank. wire the sheet to go live";
+      if (c.mode === "quick") {
+        q(".rc-foot").style.display = "none";
+        setTimeout(function(){ self.requestPull(); }, 700);
+      }
+    });
+  },
+
+  load: function(done){
+    var self = this, c = this.cfg;
+    if (!c.backend) { self.bank = DEMO_BANK.slice(); self.demo = true; return done(); }
+    var ctrl = ("AbortController" in window) ? new AbortController() : null;
+    var timer = setTimeout(function(){ if(ctrl) ctrl.abort(); }, 6500);
+    fetch(c.backend + "?action=bank&banks=" + encodeURIComponent(c.banks), ctrl?{signal:ctrl.signal}:{})
+      .then(function(r){ return r.json(); })
+      .then(function(j){ clearTimeout(timer);
+        self.bank = (j && j.items && j.items.length) ? j.items : DEMO_BANK.slice();
+        self.demo = !(j && j.items && j.items.length); done(); })
+      .catch(function(){ clearTimeout(timer); self.bank = DEMO_BANK.slice(); self.demo = true; done(); });
+  },
+
+  unseen: function(){ var s=this.seen; return this.bank.filter(function(b){ return !s[b.id]; }); },
+
+  pick: function(){
+    var pool = this.unseen();
+    if (!pool.length) { /* full collection: reshuffle, keep badges */ pool = this.bank.slice(); }
+    var total = 0, i, w;
+    for (i=0;i<pool.length;i++) total += (ODDS[pool[i].rarity] || ODDS.common);
+    var roll = Math.random() * total;
+    for (i=0;i<pool.length;i++) {
+      w = ODDS[pool[i].rarity] || ODDS.common;
+      if ((roll -= w) <= 0) return pool[i];
+    }
+    return pool[pool.length-1];
+  },
+
+  requestPull: function(){
+    if (this.busy) return;
+    if (!this.bank.length) { this.reveal({text:this.cfg.emptyText, rarity:"common"}); return; }
+    this.busy = true;
+    var item = this.pick(), self = this;
+    var isNew = !this.seen[item.id];
+    this.skin.dispense(item, function(){ self.reveal(item, isNew); });
+    this.log(item);
+  },
+
+  reveal: function(item, isNew){
+    var self = this, c = this.cfg;
+    var wasComplete = this.foundCount() === this.bank.length && this.bank.length > 0;
+    if (isNew && item.id) { this.seen[item.id] = 1; store(this.storeKey, JSON.stringify(this.seen)); }
+
+    var overlay = q(".rc-reveal");
+    if (!overlay) { overlay = el("div","rc-reveal"); q(".rc-stage").appendChild(overlay); }
+    overlay.innerHTML = "";
+    var card = el("div","rc-card");
+
+    if (c.mode === "quick" && c.guest) {
+      var hi = el("p","rc-text"); hi.style.marginBottom=".4rem"; hi.style.fontWeight="600";
+      hi.textContent = c.guest + ", " + c.quickGreeting; card.appendChild(hi);
+    }
+
+    var tier = el("span","rc-tier rc-t-" + (item.rarity||"common"));
+    var dot = el("i"); dot.style.background = TIER_COLOR[item.rarity] || TIER_COLOR.common;
+    tier.appendChild(dot); tier.appendChild(document.createTextNode(TIER_LABEL[item.rarity] || "common"));
+    card.appendChild(tier);
+    card.appendChild(el("p","rc-text", item.text || ""));
+
+    var actions = el("div","rc-actions");
+    if (item.link) {
+      var a = el("a","rc-btn" + (item.rarity==="golden"?" rc-gold":""), item.link_label || c.linkLabel);
+      a.href = item.link; a.target = "_self"; actions.appendChild(a);
+    }
+    if (c.mode !== "quick") {
+      var again = el("button","rc-btn rc-ghost", c.againLabel);
+      again.onclick = function(){ overlay.classList.remove("rc-on"); self.busy = false;
+        self.skin.reset && self.skin.reset();
+        var complete = self.foundCount() === self.bank.length;
+        if (complete && !wasComplete) self.celebrate(); };
+      actions.appendChild(again);
+    }
+    card.appendChild(actions);
+
+    if (c.mode === "quick") this.quickTail(card);
+    overlay.appendChild(card);
+    overlay.classList.add("rc-on");
+    this.paintCounter(); this.paintDrawer();
+  },
+
+  quickTail: function(card){
+    var c = this.cfg;
+    if (!c.dest) return;
+    var ok = c.dest.indexOf("/") === 0 || c.dest.indexOf("https://") === 0 || c.dest.indexOf("http://") === 0;
+    if (!ok) return;
+    var wrap = el("div"); wrap.style.marginTop = ".9rem";
+    var ring = document.createElementNS("http://www.w3.org/2000/svg","svg");
+    ring.setAttribute("viewBox","0 0 44 44"); ring.setAttribute("class","rc-ring");
+    ring.innerHTML = '<circle class="rc-ring-bg" cx="22" cy="22" r="18"></circle>' +
+                     '<circle class="rc-ring-fg" cx="22" cy="22" r="18"></circle>';
+    wrap.appendChild(ring);
+    var skip = el("a","rc-skip","skip ahead"); skip.href = c.dest; wrap.appendChild(skip);
+    card.appendChild(wrap);
+    var fg = ring.querySelector(".rc-ring-fg");
+    var C = 2 * Math.PI * 18; fg.style.strokeDasharray = C; fg.style.strokeDashoffset = 0;
+    var t0 = null, ms = c.seconds * 1000;
+    function step(ts){ if(!t0) t0 = ts; var k = Math.min((ts - t0) / ms, 1);
+      fg.style.strokeDashoffset = String(C * k);
+      if (k < 1) requestAnimationFrame(step); else location.href = c.dest; }
+    requestAnimationFrame(step);
+  },
+
+  foundCount: function(){ var s=this.seen,n=0,i; for(i=0;i<this.bank.length;i++) if(s[this.bank[i].id]) n++; return n; },
+
+  paintCounter: function(){
+    var f = this.foundCount(), t = this.bank.length;
+    var node = q(".rc-counter"); node.innerHTML = "";
+    var b = el("b","", "found " + f + " of " + t);
+    node.appendChild(b);
+    if (f === t && t > 0) node.appendChild(document.createTextNode(" . the whole jar"));
+  },
+
+  paintDrawer: function(){
+    var list = q(".rc-drawer-list"); list.innerHTML = "";
+    var s = this.seen, i, it;
+    for (i=0;i<this.bank.length;i++){ it = this.bank[i]; if (!s[it.id]) continue;
+      var li = el("li"); var dot = el("i"); dot.style.background = TIER_COLOR[it.rarity]||TIER_COLOR.common;
+      li.appendChild(dot);
+      if (it.link) { var a = el("a","",it.text); a.href = it.link; li.appendChild(a); }
+      else li.appendChild(document.createTextNode(it.text));
+      list.appendChild(li);
+    }
+    q(".rc-drawer").style.display = this.foundCount() ? "" : "none";
+  },
+
+  celebrate: function(){
+    var colors = ["#cf5148","#f5e642","#5b8bd9","#7fb069","#b9a6e8","#f2933f"], i;
+    for (i=0;i<26;i++){ var c = el("div","rc-confetti");
+      c.style.left = (4 + Math.random()*92) + "%";
+      c.style.background = colors[i % colors.length];
+      c.style.animationDelay = (Math.random()*.5) + "s";
+      c.style.transform = "rotate(" + (Math.random()*360) + "deg)";
+      root.appendChild(c); setTimeout(function(n){ return function(){ n.remove(); }; }(c), 2400); }
+    var done = el("p","rc-sub", CONFIG.completeText); q(".rc-foot").appendChild(done);
+  },
+
+  log: function(item){
+    var c = this.cfg; if (!c.backend) return;
+    var img = new Image();
+    img.src = c.backend + "?action=log&bank=" + encodeURIComponent(item.bank||"") +
+      "&id=" + encodeURIComponent(item.id||"") + "&rarity=" + encodeURIComponent(item.rarity||"") +
+      "&mode=" + encodeURIComponent(c.mode) + "&skin=" + encodeURIComponent(c.skin) + "&z=" + Date.now();
+  }
+};
+
+/* ============================================================
+   5. SKINS. A skin is two required functions and one optional:
+        mount(stage, engine)   draw the toy, wire your trigger to
+                               engine.requestPull()
+        dispense(item, done)   play your animation, call done()
+                               when the engine should show the card
+        reset()                optional, runs when the card closes
+      The engine owns the reveal card, counter, drawer, logging.
+      To add a claw machine or fortune cookie: copy the card skin,
+      replace the drawing and the animation, done.
+   ============================================================ */
+var Skins = {};
+
+/* ---- skin: gumball (the flagship) ---- */
+Skins.gumball = {
+  mount: function(stage, engine){
+    this.stage = stage;
+    var BALL_COLORS = ["#cf5148","#f5e642","#5b8bd9","#7fb069","#b9a6e8","#f2933f","#fcfcfb"];
+    var svg = document.createElementNS("http://www.w3.org/2000/svg","svg");
+    svg.setAttribute("viewBox","0 0 300 430");
+    svg.setAttribute("class","rc-machine");
+    svg.setAttribute("role","img");
+    svg.setAttribute("aria-label","gumball machine. activate to dispense.");
+
+    var heap = "", rows = [[224,2],[212,4],[200,5],[188,6],[176,6],[164,5],[152,3]];
+    var n = 0, goldAt = 18;
+    rows.forEach(function(row){
+      var y = row[0], count = row[1], span = (count-1)*24, x0 = 150 - span/2, i;
+      for (i=0;i<count;i++){
+        var jx = ((n*7919)%7)-3, jy = ((n*104729)%5)-2;
+        var col = (n === goldAt) ? "#e8c34a" : BALL_COLORS[n % BALL_COLORS.length];
+        heap += '<circle cx="'+(x0+i*24+jx)+'" cy="'+(y+jy)+'" r="12" fill="'+col+'"/>';
+        n++;
+      }
+    });
+
+    svg.innerHTML =
+      '<defs><linearGradient id="gbBody" x1="0" y1="0" x2="1" y2="0">' +
+      '<stop offset="0" stop-color="#d95e55"/><stop offset="1" stop-color="#b8443c"/></linearGradient></defs>' +
+      /* cap */
+      '<rect x="132" y="24" width="36" height="16" rx="7" fill="#2e2a28"/>' +
+      '<circle cx="150" cy="22" r="6" fill="#2e2a28"/>' +
+      /* globe */
+      '<circle cx="150" cy="140" r="100" fill="#ffffff" opacity="0.55"/>' +
+      '<circle cx="150" cy="140" r="100" fill="none" stroke="#c9c5c1" stroke-width="3"/>' +
+      '<g class="gb-heap">' + heap + '</g>' +
+      '<path d="M 82 84 A 90 90 0 0 1 138 52" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round" opacity="0.8"/>' +
+      /* collar + body */
+      '<rect x="108" y="228" width="84" height="18" rx="7" fill="#2e2a28"/>' +
+      '<rect x="95" y="240" width="110" height="100" rx="12" fill="url(#gbBody)"/>' +
+      /* drop ball (hidden until a pull) */
+      '<circle class="gb-drop" cx="150" cy="238" r="12" fill="#cf5148"/>' +
+      /* crank */
+      '<g class="gb-crank"><circle cx="150" cy="268" r="15" fill="#c9c5c1" stroke="#8a8682" stroke-width="2"/>' +
+      '<rect x="138" y="265" width="24" height="6" rx="3" fill="#8a8682"/></g>' +
+      /* chute */
+      '<rect x="122" y="296" width="56" height="36" rx="7" fill="#241f1e"/>' +
+      '<rect x="127" y="301" width="46" height="26" rx="5" fill="#3a3533"/>' +
+      /* base */
+      '<rect x="70" y="336" width="160" height="64" rx="14" fill="#2e2a28"/>' +
+      '<rect x="60" y="396" width="180" height="12" rx="6" fill="#241f1e"/>';
+
+    var wrap = el("div");
+    wrap.appendChild(svg);
+    var btn = el("button","rc-crank-btn", engine.cfg.crankLabel);
+    wrap.appendChild(btn);
+    stage.appendChild(wrap);
+
+    this.svg = svg; this.btn = btn;
+    var go = function(){ engine.requestPull(); };
+    svg.addEventListener("click", go);
+    btn.addEventListener("click", go);
+  },
+  dispense: function(item, done){
+    var svg = this.svg, btn = this.btn;
+    btn.disabled = true;
+    var drop = svg.querySelector(".gb-drop");
+    var candy = ["#cf5148","#f5e642","#5b8bd9","#7fb069","#b9a6e8","#f2933f"];
+    drop.setAttribute("fill", item.rarity === "common" || !TIER_COLOR[item.rarity]
+      ? candy[Math.floor(Math.random()*candy.length)] : TIER_COLOR[item.rarity]);
+    svg.classList.add("rc-cranking");
+    setTimeout(function(){ svg.classList.add("rc-dropping"); }, 650);
+    setTimeout(function(){ svg.classList.remove("rc-cranking"); done(); }, 1550);
+  },
+  reset: function(){
+    this.svg.classList.remove("rc-dropping");
+    this.btn.disabled = false;
+  }
+};
+
+/* ---- skin: card (minimal reference skin, ~30 lines) ---- */
+Skins.card = {
+  mount: function(stage, engine){
+    this.wrap = el("div","rc-cardskin");
+    this.face = el("div","rc-cardface");
+    this.face.innerHTML = "<span>?</span>";
+    this.wrap.appendChild(this.face);
+    var btn = el("button","rc-crank-btn","flip it");
+    this.wrap.appendChild(btn);
+    stage.appendChild(this.wrap);
+    var go = function(){ engine.requestPull(); };
+    this.face.addEventListener("click", go);
+    btn.addEventListener("click", go);
+    this.btn = btn;
+  },
+  dispense: function(item, done){
+    this.btn.disabled = true;
+    this.wrap.classList.add("rc-flipping");
+    setTimeout(done, 480);
+  },
+  reset: function(){
+    this.wrap.classList.remove("rc-flipping");
+    this.btn.disabled = false;
+  }
+};
+
+/* ============================================================
+   6. BOOT
+   ============================================================ */
+if (document.readyState === "loading")
+  document.addEventListener("DOMContentLoaded", function(){ Engine.boot(); });
+else Engine.boot();
+window.RCHopper = Engine; /* console access: RCHopper.seen, RCHopper.requestPull() */
+
+})();
+</script>
